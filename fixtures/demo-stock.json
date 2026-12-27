@@ -1,0 +1,213 @@
+{
+  "format": "electronic-recipes.inventory-projection",
+  "version": 1,
+  "producer": {
+    "id": "synthetic-inventory-fixture",
+    "revision": "fixture-v1",
+    "contract": "electronic-recipes-candidate-v1"
+  },
+  "observedAt": "2026-10-22T12:00:00Z",
+  "exportedAt": "2026-10-22T12:00:00Z",
+  "coverage": {
+    "state": "complete",
+    "kinds": [
+      "led",
+      "resistor",
+      "source",
+      "breadboard",
+      "wire",
+      "switch",
+      "ldr",
+      "buzzer",
+      "microcontroller"
+    ]
+  },
+  "items": [
+    {
+      "id": "demo-led-red",
+      "name": "Red indicator LEDs",
+      "kind": "led",
+      "quantity": {
+        "value": "2",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {
+        "forwardVoltage": {
+          "value": "2",
+          "unit": "V",
+          "confirmed": true,
+          "source": "synthetic fixture"
+        }
+      },
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-res-330",
+      "name": "330 \u03a9 resistors",
+      "kind": "resistor",
+      "quantity": {
+        "value": "3",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {
+        "resistance": {
+          "value": "330",
+          "unit": "ohm",
+          "confirmed": true,
+          "source": "synthetic fixture"
+        },
+        "power": {
+          "value": "0.25",
+          "unit": "W",
+          "confirmed": true,
+          "source": "synthetic fixture"
+        }
+      },
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-power",
+      "name": "3 V battery holder",
+      "kind": "source",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {
+        "voltage": {
+          "value": "3",
+          "unit": "V",
+          "confirmed": true,
+          "source": "synthetic fixture"
+        }
+      },
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-board",
+      "name": "Half-size breadboard",
+      "kind": "breadboard",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {},
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-wires",
+      "name": "Male jumper wires",
+      "kind": "wire",
+      "quantity": {
+        "value": "12",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {},
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-ldr",
+      "name": "Possible photoresistor",
+      "kind": "ldr",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "unconfirmed",
+      "availability": "available",
+      "specifications": {
+        "resistance": {
+          "value": "10000",
+          "unit": "ohm",
+          "confirmed": false,
+          "source": "synthetic fixture"
+        }
+      },
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-buzzer",
+      "name": "5 V buzzer",
+      "kind": "buzzer",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "confirmed",
+      "availability": "available",
+      "specifications": {
+        "voltage": {
+          "value": "5",
+          "unit": "V",
+          "confirmed": true,
+          "source": "synthetic fixture"
+        }
+      },
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    },
+    {
+      "id": "demo-mcu",
+      "name": "Unidentified board \u2014 possibly ESP family",
+      "kind": "microcontroller",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "condition": "usable",
+      "identity": "unconfirmed",
+      "availability": "available",
+      "specifications": {},
+      "tags": [
+        "synthetic",
+        "electronics"
+      ],
+      "location": "Demo parts drawer"
+    }
+  ],
+  "provenance": "synthetic"
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:electronic-recipes:exchange-receipt:1",
+  "title": "Electronic Recipes exchange-receipt v1",
+  "description": "Product-owned candidate. Structural validation alone does not establish semantic consistency, actual stock, electrical safety or producer adoption.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "electronic-recipes.exchange-receipt"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "payloadHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "channel": {
+      "enum": [
+        "inventory",
+        "progression"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sourceRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "receiverId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "receiverRevision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 0
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "eventId",
+    "payloadHash",
+    "channel",
+    "subject",
+    "sourceRevision",
+    "receiverId",
+    "receiverRevision",
+    "status",
+    "occurredAt",
+    "note"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^\\d{1,12}(\\.\\d{1,9})?$"
+        },
+        "unit": {
+          "enum": [
+            "each",
+            "m",
+            "cm",
+            "mm",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "V",
+            "mV",
+            "A",
+            "mA",
+            "W",
+            "mW",
+            "ohm",
+            "kohm",
+            "Mohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1200
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 80,
+          "minItems": 0
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 150,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "components",
+        "connections"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

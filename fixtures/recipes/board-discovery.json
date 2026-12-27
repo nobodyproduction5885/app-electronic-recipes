@@ -1,0 +1,132 @@
+{
+  "format": "electronic-recipes.recipe",
+  "version": 1,
+  "id": "board-discovery",
+  "revision": 1,
+  "title": "Identify your microcontroller",
+  "summary": "Keep the board unknown until its exact manufacturer, model and revision are confirmed.",
+  "outcome": "Retain a reproducible, evidence-linked record of the selected project.",
+  "category": "Microcontrollers",
+  "tags": [
+    "electronics",
+    "low-voltage",
+    "microcontrollers"
+  ],
+  "minutes": 20,
+  "difficulty": "beginner",
+  "policy": "electronics.v1",
+  "review": {
+    "state": "draft",
+    "reviewer": "",
+    "reviewedAt": null,
+    "note": "Software test review only. No real hardware qualification."
+  },
+  "provenance": "synthetic",
+  "safety": [
+    "Synthetic recipe: confirm actual component ratings before real use.",
+    "Disconnect power before rewiring. No mains, high-voltage, battery charging or unknown power supplies.",
+    "Skill rewards and software checks are not safety or competence certification."
+  ],
+  "requirements": [
+    {
+      "id": "microcontroller",
+      "label": "Unidentified microcontroller board",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "microcontroller",
+          "label": "Unidentified microcontroller board",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "inspect",
+      "title": "Review and identify",
+      "instruction": "Check the actual component identities, polarity and documented ratings. Fixture labels are not measurements. Review the complete circuit before connecting power.",
+      "requiresEvidence": false,
+      "prerequisites": []
+    },
+    {
+      "id": "layout",
+      "title": "Lay out without power",
+      "instruction": "Keep the source disconnected. Lay out the selected parts and review each labeled connection. A breadboard rail may be split; verify continuity with a meter rather than assuming it.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "assemble",
+      "title": "Assemble the reviewed design",
+      "instruction": "This fixture demonstrates software behavior, not a released hardware design. Replace this draft guidance with reviewed, part-specific wiring before real assembly.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "layout"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test and record",
+      "instruction": "Only after physical review, apply the verified low-voltage source. Record observations or measurements. Disconnect immediately if anything heats or behaves unexpectedly. A photograph is not electrical verification.",
+      "requiresEvidence": true,
+      "prerequisites": [
+        "assemble"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Documented circuit build",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "output"
+    },
+    {
+      "label": "Potential reusable components \u2014 inventory review required",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "recoverable"
+    }
+  ],
+  "yield": {
+    "value": "1",
+    "unit": "each"
+  },
+  "skillRefs": [
+    "candidate:component-identification",
+    "candidate:connection-review"
+  ],
+  "achievements": [
+    {
+      "id": "candidate:first-board-discovery",
+      "title": "Complete a reviewed identify your microcontroller",
+      "ruleRevision": "candidate-v1"
+    }
+  ],
+  "references": [],
+  "diagram": {
+    "components": [
+      {
+        "id": "microcontroller",
+        "label": "Unidentified microcontroller board",
+        "kind": "microcontroller",
+        "x": 130,
+        "y": 200
+      }
+    ],
+    "connections": []
+  }
+}

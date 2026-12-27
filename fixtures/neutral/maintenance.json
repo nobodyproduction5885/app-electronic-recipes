@@ -1,0 +1,104 @@
+{
+  "format": "electronic-recipes.recipe",
+  "version": 1,
+  "id": "maintenance",
+  "revision": 1,
+  "title": "Replace a filter",
+  "summary": "Synthetic cross-domain coupling test.",
+  "outcome": "Synthetic maintenance outcome",
+  "category": "Test fixture",
+  "tags": [
+    "synthetic",
+    "maintenance"
+  ],
+  "minutes": 15,
+  "difficulty": "beginner",
+  "policy": "neutral.v1",
+  "review": {
+    "state": "reviewed",
+    "reviewer": "synthetic-fixture-review",
+    "reviewedAt": "2026-10-22T12:00:00Z",
+    "note": "Software-only resource-accounting fixture; not practical domain guidance."
+  },
+  "provenance": "synthetic",
+  "safety": [
+    "Synthetic software fixture, not practical instructions."
+  ],
+  "requirements": [
+    {
+      "id": "filter",
+      "label": "Filter",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "filter",
+          "label": "Filter",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "wrench",
+      "label": "Wrench",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "tool",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "wrench",
+          "label": "Wrench",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Prepare resources",
+      "instruction": "Review the synthetic requirements and resource roles.",
+      "requiresEvidence": false,
+      "prerequisites": []
+    },
+    {
+      "id": "record",
+      "title": "Record the outcome",
+      "instruction": "Record a synthetic result. Domain-specific safety policy is outside this fixture.",
+      "requiresEvidence": true,
+      "prerequisites": [
+        "prepare"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Replace a filter result",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "output"
+    }
+  ],
+  "yield": {
+    "value": "1",
+    "unit": "each"
+  },
+  "skillRefs": [],
+  "achievements": [],
+  "references": [],
+  "diagram": {
+    "components": [],
+    "connections": []
+  }
+}

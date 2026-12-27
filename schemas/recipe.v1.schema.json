@@ -1,0 +1,594 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:electronic-recipes:recipe:1",
+  "title": "Electronic Recipes recipe v1",
+  "description": "Product-owned candidate. Structural validation alone does not establish semantic consistency, actual stock, electrical safety or producer adoption.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "electronic-recipes.recipe"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 1600,
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "maxItems": 40,
+      "minItems": 0
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "policy": {
+      "enum": [
+        "electronics.v1",
+        "neutral.v1"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "maxLength": 160,
+          "minLength": 0
+        },
+        "reviewedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "minLength": 0
+        }
+      },
+      "required": [
+        "state",
+        "reviewer",
+        "reviewedAt",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "owner-authored",
+        "ai-draft"
+      ]
+    },
+    "safety": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "maxItems": 30,
+      "minItems": 0
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "quantity": {
+            "$ref": "#/$defs/quantity"
+          },
+          "role": {
+            "enum": [
+              "consumable",
+              "tool",
+              "installed",
+              "borrowed"
+            ]
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "kind": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1
+                },
+                "constraints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "spec": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "op": {
+                        "enum": [
+                          "eq",
+                          "gte",
+                          "lte"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "maxLength": 16,
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "spec",
+                      "op",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 20,
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "label",
+                "constraints"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8,
+            "minItems": 1
+          },
+          "splitLots": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "quantity",
+          "role",
+          "alternatives",
+          "splitLots"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 40,
+      "minItems": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "instruction": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1
+          },
+          "requiresEvidence": {
+            "type": "boolean"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "maxItems": 40,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "instruction",
+          "requiresEvidence",
+          "prerequisites"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100,
+      "minItems": 1
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "quantity": {
+            "$ref": "#/$defs/quantity"
+          },
+          "role": {
+            "enum": [
+              "output",
+              "byproduct",
+              "recoverable"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "quantity",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 40,
+      "minItems": 0
+    },
+    "yield": {
+      "$ref": "#/$defs/quantity"
+    },
+    "skillRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "maxItems": 40,
+      "minItems": 0
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "ruleRevision": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "ruleRevision"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "title",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 30,
+      "minItems": 0
+    },
+    "board": {
+      "type": "object",
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "maxLength": 160,
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 160,
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "datasheet": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "confirmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "manufacturer",
+        "model",
+        "revision",
+        "datasheet",
+        "confirmed"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "$ref": "#/$defs/diagram"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "revision",
+    "title",
+    "summary",
+    "outcome",
+    "category",
+    "tags",
+    "minutes",
+    "difficulty",
+    "policy",
+    "review",
+    "provenance",
+    "safety",
+    "requirements",
+    "steps",
+    "outputs",
+    "yield",
+    "skillRefs",
+    "achievements",
+    "references",
+    "diagram"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^\\d{1,12}(\\.\\d{1,9})?$"
+        },
+        "unit": {
+          "enum": [
+            "each",
+            "m",
+            "cm",
+            "mm",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "V",
+            "mV",
+            "A",
+            "mA",
+            "W",
+            "mW",
+            "ohm",
+            "kohm",
+            "Mohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1200
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 80,
+          "minItems": 0
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 150,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "components",
+        "connections"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "format": "electronic-recipes.recipe",
+  "version": 1,
+  "id": "battery-led",
+  "revision": 1,
+  "title": "First light",
+  "summary": "Make a simple indicator and learn to document a physical build.",
+  "outcome": "Retain a reproducible, evidence-linked record of the selected project.",
+  "category": "Light & signals",
+  "tags": [
+    "electronics",
+    "low-voltage",
+    "light-&-signals"
+  ],
+  "minutes": 15,
+  "difficulty": "beginner",
+  "policy": "electronics.v1",
+  "review": {
+    "state": "reviewed",
+    "reviewer": "synthetic-fixture-review",
+    "reviewedAt": "2026-10-22T12:00:00Z",
+    "note": "Software test review only. No real hardware qualification."
+  },
+  "provenance": "synthetic",
+  "safety": [
+    "Synthetic recipe: confirm actual component ratings before real use.",
+    "Disconnect power before rewiring. No mains, high-voltage, battery charging or unknown power supplies.",
+    "Skill rewards and software checks are not safety or competence certification."
+  ],
+  "requirements": [
+    {
+      "id": "led",
+      "label": "Red indicator LED",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "led",
+          "label": "Red indicator LED",
+          "constraints": [
+            {
+              "spec": "forwardVoltage",
+              "value": "2",
+              "op": "eq",
+              "unit": "V"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "resistor",
+      "label": "330 \u03a9 current-limiting resistor",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "resistor",
+          "label": "330 \u03a9 current-limiting resistor",
+          "constraints": [
+            {
+              "spec": "resistance",
+              "value": "330",
+              "op": "eq",
+              "unit": "ohm"
+            },
+            {
+              "spec": "power",
+              "value": "0.25",
+              "op": "gte",
+              "unit": "W"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "source",
+      "label": "3 V battery holder",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "borrowed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "source",
+          "label": "3 V battery holder",
+          "constraints": [
+            {
+              "spec": "voltage",
+              "value": "3",
+              "op": "eq",
+              "unit": "V"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "board",
+      "label": "Solderless breadboard",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "tool",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "breadboard",
+          "label": "Solderless breadboard",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "wire",
+      "label": "Jumper wires",
+      "quantity": {
+        "value": "3",
+        "unit": "each"
+      },
+      "role": "borrowed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "wire",
+          "label": "Jumper wires",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "inspect",
+      "title": "Review and identify",
+      "instruction": "Check the actual component identities, polarity and documented ratings. Fixture labels are not measurements. Review the complete circuit before connecting power.",
+      "requiresEvidence": false,
+      "prerequisites": []
+    },
+    {
+      "id": "layout",
+      "title": "Lay out without power",
+      "instruction": "Keep the source disconnected. Lay out the selected parts and review each labeled connection. A breadboard rail may be split; verify continuity with a meter rather than assuming it.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "assemble",
+      "title": "Assemble and inspect",
+      "instruction": "Follow the reviewed connection table. For the single-LED fixture only: source + to one resistor lead; the other resistor lead to LED anode; LED cathode to source \u2013. Check polarity and shorts before any power is connected.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "layout"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test and record",
+      "instruction": "Only after physical review, apply the verified low-voltage source. Record observations or measurements. Disconnect immediately if anything heats or behaves unexpectedly. A photograph is not electrical verification.",
+      "requiresEvidence": true,
+      "prerequisites": [
+        "assemble"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Documented circuit build",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "output"
+    },
+    {
+      "label": "Potential reusable components \u2014 inventory review required",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "recoverable"
+    }
+  ],
+  "yield": {
+    "value": "1",
+    "unit": "each"
+  },
+  "skillRefs": [
+    "candidate:component-identification",
+    "candidate:connection-review"
+  ],
+  "achievements": [
+    {
+      "id": "candidate:first-battery-led",
+      "title": "Complete a reviewed first light",
+      "ruleRevision": "candidate-v1"
+    }
+  ],
+  "references": [],
+  "diagram": {
+    "components": [
+      {
+        "id": "source",
+        "label": "3 V source",
+        "kind": "source",
+        "x": 140,
+        "y": 300
+      },
+      {
+        "id": "resistor",
+        "label": "330 \u03a9 \u00b7 \u2265 0.25 W",
+        "kind": "resistor",
+        "x": 390,
+        "y": 190
+      },
+      {
+        "id": "led",
+        "label": "LED \u00b7 Vf 2 V",
+        "kind": "led",
+        "x": 650,
+        "y": 300
+      },
+      {
+        "id": "board",
+        "label": "Breadboard",
+        "kind": "breadboard",
+        "x": 390,
+        "y": 470
+      },
+      {
+        "id": "wire",
+        "label": "Jumper wires",
+        "kind": "wire",
+        "x": 140,
+        "y": 490
+      }
+    ],
+    "connections": [
+      {
+        "id": "positive",
+        "from": "source",
+        "to": "resistor",
+        "label": "Source + \u2192 resistor lead 1"
+      },
+      {
+        "id": "anode",
+        "from": "resistor",
+        "to": "led",
+        "label": "Resistor lead 2 \u2192 LED anode (+)"
+      },
+      {
+        "id": "return",
+        "from": "led",
+        "to": "source",
+        "label": "LED cathode (\u2013) \u2192 source \u2013"
+      }
+    ]
+  }
+}

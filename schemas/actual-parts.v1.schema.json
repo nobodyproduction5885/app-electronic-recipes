@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:electronic-recipes:actual-parts:1",
+  "title": "Electronic Recipes actual-parts v1",
+  "description": "Product-owned candidate. Structural validation alone does not establish semantic consistency, actual stock, electrical safety or producer adoption.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "itemId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "quantity": {
+        "$ref": "#/$defs/quantity"
+      },
+      "disposition": {
+        "enum": [
+          "used",
+          "installed",
+          "returned",
+          "lost"
+        ]
+      }
+    },
+    "required": [
+      "itemId",
+      "quantity",
+      "disposition"
+    ],
+    "additionalProperties": false
+  },
+  "maxItems": 100,
+  "minItems": 0,
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^\\d{1,12}(\\.\\d{1,9})?$"
+        },
+        "unit": {
+          "enum": [
+            "each",
+            "m",
+            "cm",
+            "mm",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "V",
+            "mV",
+            "A",
+            "mA",
+            "W",
+            "mW",
+            "ohm",
+            "kohm",
+            "Mohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1200
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 80,
+          "minItems": 0
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 150,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "components",
+        "connections"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

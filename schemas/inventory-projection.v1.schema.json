@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:electronic-recipes:inventory-projection:1",
+  "title": "Electronic Recipes inventory-projection v1",
+  "description": "Product-owned candidate. Structural validation alone does not establish semantic consistency, actual stock, electrical safety or producer adoption.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "electronic-recipes.inventory-projection"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "contract": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "contract"
+      ],
+      "additionalProperties": false
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "partial",
+            "complete"
+          ]
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "maxItems": 100,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "state",
+        "kinds"
+      ],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/quantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "condition": {
+            "enum": [
+              "usable",
+              "unknown",
+              "damaged"
+            ]
+          },
+          "identity": {
+            "enum": [
+              "confirmed",
+              "unconfirmed"
+            ]
+          },
+          "availability": {
+            "enum": [
+              "available",
+              "installed",
+              "loaned",
+              "unknown"
+            ]
+          },
+          "specifications": {
+            "type": "object",
+            "maxProperties": 50,
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "minLength": 1
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "value",
+                "confirmed"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "maxItems": 40,
+            "minItems": 0
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "quantity",
+          "condition",
+          "identity",
+          "availability",
+          "specifications",
+          "tags"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 5000,
+      "minItems": 0
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "owner-export"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "producer",
+    "observedAt",
+    "exportedAt",
+    "coverage",
+    "items",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^\\d{1,12}(\\.\\d{1,9})?$"
+        },
+        "unit": {
+          "enum": [
+            "each",
+            "m",
+            "cm",
+            "mm",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "V",
+            "mV",
+            "A",
+            "mA",
+            "W",
+            "mW",
+            "ohm",
+            "kohm",
+            "Mohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1200
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 80,
+          "minItems": 0
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 150,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "components",
+        "connections"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

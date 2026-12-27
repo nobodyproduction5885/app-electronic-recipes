@@ -1,0 +1,104 @@
+{
+  "format": "electronic-recipes.recipe",
+  "version": 1,
+  "id": "meal",
+  "revision": 1,
+  "title": "Porridge",
+  "summary": "Synthetic cross-domain coupling test.",
+  "outcome": "Synthetic meal outcome",
+  "category": "Test fixture",
+  "tags": [
+    "synthetic",
+    "meal"
+  ],
+  "minutes": 15,
+  "difficulty": "beginner",
+  "policy": "neutral.v1",
+  "review": {
+    "state": "reviewed",
+    "reviewer": "synthetic-fixture-review",
+    "reviewedAt": "2026-10-22T12:00:00Z",
+    "note": "Software-only resource-accounting fixture; not practical domain guidance."
+  },
+  "provenance": "synthetic",
+  "safety": [
+    "Synthetic software fixture, not practical instructions."
+  ],
+  "requirements": [
+    {
+      "id": "oats",
+      "label": "Oats",
+      "quantity": {
+        "value": "100",
+        "unit": "g"
+      },
+      "role": "consumable",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "oats",
+          "label": "Oats",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "pot",
+      "label": "Cooking pot",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "tool",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "pot",
+          "label": "Cooking pot",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Prepare resources",
+      "instruction": "Review the synthetic requirements and resource roles.",
+      "requiresEvidence": false,
+      "prerequisites": []
+    },
+    {
+      "id": "record",
+      "title": "Record the outcome",
+      "instruction": "Record a synthetic result. Domain-specific safety policy is outside this fixture.",
+      "requiresEvidence": true,
+      "prerequisites": [
+        "prepare"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Porridge result",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "output"
+    }
+  ],
+  "yield": {
+    "value": "1",
+    "unit": "each"
+  },
+  "skillRefs": [],
+  "achievements": [],
+  "references": [],
+  "diagram": {
+    "components": [],
+    "connections": []
+  }
+}

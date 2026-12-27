@@ -1,0 +1,297 @@
+{
+  "format": "electronic-recipes.recipe",
+  "version": 1,
+  "id": "pushbutton-led",
+  "revision": 1,
+  "title": "Push to glow",
+  "summary": "Add an input switch to a reviewed indicator circuit.",
+  "outcome": "Retain a reproducible, evidence-linked record of the selected project.",
+  "category": "Light & signals",
+  "tags": [
+    "electronics",
+    "low-voltage",
+    "light-&-signals"
+  ],
+  "minutes": 25,
+  "difficulty": "beginner",
+  "policy": "electronics.v1",
+  "review": {
+    "state": "reviewed",
+    "reviewer": "synthetic-fixture-review",
+    "reviewedAt": "2026-10-22T12:00:00Z",
+    "note": "Software test review only. No real hardware qualification."
+  },
+  "provenance": "synthetic",
+  "safety": [
+    "Synthetic recipe: confirm actual component ratings before real use.",
+    "Disconnect power before rewiring. No mains, high-voltage, battery charging or unknown power supplies.",
+    "Skill rewards and software checks are not safety or competence certification."
+  ],
+  "requirements": [
+    {
+      "id": "led",
+      "label": "Red indicator LED",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "led",
+          "label": "Red indicator LED",
+          "constraints": [
+            {
+              "spec": "forwardVoltage",
+              "value": "2",
+              "op": "eq",
+              "unit": "V"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "resistor",
+      "label": "330 \u03a9 current-limiting resistor",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "resistor",
+          "label": "330 \u03a9 current-limiting resistor",
+          "constraints": [
+            {
+              "spec": "resistance",
+              "value": "330",
+              "op": "eq",
+              "unit": "ohm"
+            },
+            {
+              "spec": "power",
+              "value": "0.25",
+              "op": "gte",
+              "unit": "W"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "source",
+      "label": "3 V battery holder",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "borrowed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "source",
+          "label": "3 V battery holder",
+          "constraints": [
+            {
+              "spec": "voltage",
+              "value": "3",
+              "op": "eq",
+              "unit": "V"
+            }
+          ]
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "board",
+      "label": "Solderless breadboard",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "tool",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "breadboard",
+          "label": "Solderless breadboard",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "wire",
+      "label": "Jumper wires",
+      "quantity": {
+        "value": "3",
+        "unit": "each"
+      },
+      "role": "borrowed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "wire",
+          "label": "Jumper wires",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    },
+    {
+      "id": "button",
+      "label": "Momentary pushbutton",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "installed",
+      "alternatives": [
+        {
+          "id": "primary",
+          "kind": "switch",
+          "label": "Momentary pushbutton",
+          "constraints": []
+        }
+      ],
+      "splitLots": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "inspect",
+      "title": "Review and identify",
+      "instruction": "Check the actual component identities, polarity and documented ratings. Fixture labels are not measurements. Review the complete circuit before connecting power.",
+      "requiresEvidence": false,
+      "prerequisites": []
+    },
+    {
+      "id": "layout",
+      "title": "Lay out without power",
+      "instruction": "Keep the source disconnected. Lay out the selected parts and review each labeled connection. A breadboard rail may be split; verify continuity with a meter rather than assuming it.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "assemble",
+      "title": "Assemble the reviewed design",
+      "instruction": "This fixture demonstrates software behavior, not a released hardware design. Replace this draft guidance with reviewed, part-specific wiring before real assembly.",
+      "requiresEvidence": false,
+      "prerequisites": [
+        "layout"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test and record",
+      "instruction": "Only after physical review, apply the verified low-voltage source. Record observations or measurements. Disconnect immediately if anything heats or behaves unexpectedly. A photograph is not electrical verification.",
+      "requiresEvidence": true,
+      "prerequisites": [
+        "assemble"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Documented circuit build",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "output"
+    },
+    {
+      "label": "Potential reusable components \u2014 inventory review required",
+      "quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "role": "recoverable"
+    }
+  ],
+  "yield": {
+    "value": "1",
+    "unit": "each"
+  },
+  "skillRefs": [
+    "candidate:component-identification",
+    "candidate:connection-review"
+  ],
+  "achievements": [
+    {
+      "id": "candidate:first-pushbutton-led",
+      "title": "Complete a reviewed push to glow",
+      "ruleRevision": "candidate-v1"
+    }
+  ],
+  "references": [],
+  "diagram": {
+    "components": [
+      {
+        "id": "led",
+        "label": "Red indicator LED",
+        "kind": "led",
+        "x": 130,
+        "y": 200
+      },
+      {
+        "id": "resistor",
+        "label": "330 \u03a9 current-limiting resistor",
+        "kind": "resistor",
+        "x": 380,
+        "y": 200
+      },
+      {
+        "id": "source",
+        "label": "3 V battery holder",
+        "kind": "source",
+        "x": 630,
+        "y": 200
+      },
+      {
+        "id": "board",
+        "label": "Solderless breadboard",
+        "kind": "breadboard",
+        "x": 130,
+        "y": 430
+      },
+      {
+        "id": "wire",
+        "label": "Jumper wires",
+        "kind": "wire",
+        "x": 380,
+        "y": 430
+      },
+      {
+        "id": "button",
+        "label": "Momentary pushbutton",
+        "kind": "switch",
+        "x": 630,
+        "y": 430
+      }
+    ],
+    "connections": [
+      {
+        "id": "c0",
+        "from": "led",
+        "to": "resistor",
+        "label": "Illustrative connection \u2014 review pin/lead mapping"
+      },
+      {
+        "id": "c1",
+        "from": "resistor",
+        "to": "source",
+        "label": "Illustrative connection \u2014 review pin/lead mapping"
+      }
+    ]
+  }
+}
